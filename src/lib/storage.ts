@@ -27,7 +27,11 @@ function read<T>(key: string, fallback: T): T {
 }
 function write(key: string, value: unknown): void {
   if (typeof window === 'undefined') return;
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    console.warn('[LexiPlanet] localStorage 不可用, 进度无法保存');
+  }
 }
 
 // —— Profiles ——

@@ -5,6 +5,9 @@ const basePath = isGithubPages ? `/${repoName}` : '';
 
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   ...(isGithubPages
     ? {
         output: 'export',

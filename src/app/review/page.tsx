@@ -16,7 +16,6 @@ import { ChoiceQuiz } from '@/components/parent/ChoiceQuiz';
 import { SpellingQuiz } from '@/components/parent/SpellingQuiz';
 
 import {
-  getActiveProfile,
   getAllProgressForUser,
   submitReview,
   bumpSession,
@@ -24,7 +23,8 @@ import {
 } from '@/lib/storage';
 import { getWordsForRole } from '@/lib/words';
 import { isDue } from '@/lib/srs';
-import type { Word, Profile, Rating } from '@/types';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
+import type { Word, Rating } from '@/types';
 
 type ChildStage = 'card' | 'game';
 type ParentMode = 'flashcard' | 'choice' | 'listening' | 'spelling';
@@ -35,7 +35,7 @@ interface QueueItem {
 
 export default function ReviewPage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { status, profile } = useProfileGate();
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [wordPool, setWordPool] = useState<Word[]>([]);
   const [idx, setIdx] = useState(0);
@@ -43,16 +43,11 @@ export default function ReviewPage() {
   const [rightCount, setRightCount] = useState(0);
   const [done, setDone] = useState(false);
 
-
   useEffect(() => {
-    const p = getActiveProfile();
-    if (!p) {
-      router.replace('/');
-      return;
-    }
-    const words = getWordsForRole(p.role);
+    if (!profile) return;
+    const words = getWordsForRole(profile.role);
     const progressMap = new Map(
-      getAllProgressForUser(p.id).map((pr) => [pr.word_id, pr]),
+      getAllProgressForUser(profile.id).map((pr) => [pr.word_id, pr]),
     );
     const now = new Date();
     const due = words
@@ -63,11 +58,10 @@ export default function ReviewPage() {
       .sort((a, b) => b.difficulty - a.difficulty)
       .map((word) => ({ word }));
 
-    setProfile(p);
     setWordPool(words);
     setQueue(due);
-    if (due.length === 0) setDone(true);
-  }, [router]);
+    setDone(due.length === 0);
+  }, [profile]);
 
   const current = queue[idx];
   const isChild = profile?.role === 'child';
@@ -121,9 +115,7 @@ export default function ReviewPage() {
     }, 1200);
   };
 
-  if (!profile) {
-    return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
-  }
+  if (status !== 'ready' || !profile) return <GateLoading />;
 
   if (done) {
     const empty = queue.length === 0;

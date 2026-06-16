@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { setOnboarded, saveProfiles, setActiveId } from '@/lib/storage';
+import { goTo } from '@/lib/nav';
 import type { Profile } from '@/types';
 
 const PARENT_AVATARS = ['👨', '🧔', '👨‍💼', '🧑‍🦰'];
@@ -57,6 +58,7 @@ export default function OnboardingPage() {
       window.dispatchEvent(new Event('lexi-profile-change'));
     }
     router.replace('/');
+    setTimeout(() => goTo('/'), 400);
   };
 
   return (

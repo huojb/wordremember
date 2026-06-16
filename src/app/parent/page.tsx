@@ -6,33 +6,28 @@
 // ============================================================
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { ParentDashboard } from '@/components/parent/ParentDashboard';
 import {
-  getProfiles,
   getSessionToday,
   getAllProgressForUser,
   getStreak,
 } from '@/lib/storage';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
 import { getWordsForRole } from '@/lib/words';
 import type { Profile, UserWordProgress, Word } from '@/types';
 
 export default function ParentPage() {
-  const router = useRouter();
+  const { status, allProfiles } = useProfileGate();
   const [child, setChild] = useState<Profile | null>(null);
   const [progress, setProgress] = useState<(UserWordProgress & { word?: Word })[]>([]);
   const [today, setToday] = useState<{ new_count: number; review_count: number; correct_count: number } | undefined>();
   const [streak, setStreak] = useState(0);
 
   useEffect(() => {
-    const profiles = getProfiles();
-    const c = profiles.find((p) => p.role === 'child');
-    if (!c) {
-      router.replace('/');
-      return;
-    }
+    const c = allProfiles.find((p) => p.role === 'child');
+    if (!c) return;
     setChild(c);
     const words = getWordsForRole('child');
     const wordMap = new Map(words.map((w) => [w.id, w]));
@@ -44,9 +39,9 @@ export default function ParentPage() {
     const s = getSessionToday(c.id);
     setToday({ new_count: s.new_count, review_count: s.review_count, correct_count: s.correct_count });
     setStreak(getStreak(c.id));
-  }, [router]);
+  }, [allProfiles]);
 
-  if (!child) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !child) return <GateLoading />;
 
   return (
     <div className="min-h-screen bg-zinc-50">

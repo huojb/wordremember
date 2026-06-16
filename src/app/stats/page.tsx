@@ -5,41 +5,32 @@
 // ============================================================
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Home, Flame, Target, TrendingUp, AlertCircle } from 'lucide-react';
 import {
-  getActiveProfile,
   getAllProgressForUser,
   getAllSessions,
   getStreak,
 } from '@/lib/storage';
 import { getWordsForRole } from '@/lib/words';
 import { retentionRate } from '@/lib/srs';
-import type { Profile, UserWordProgress, Word, StudySession } from '@/types';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
+import type { UserWordProgress, Word, StudySession } from '@/types';
 
 export default function StatsPage() {
-  const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { status, profile } = useProfileGate();
   const [progress, setProgress] = useState<(UserWordProgress & { word?: Word })[]>([]);
   const [sessions, setSessions] = useState<StudySession[]>([]);
-  const [words, setWords] = useState<Word[]>([]);
 
   useEffect(() => {
-    const p = getActiveProfile();
-    if (!p) {
-      router.replace('/');
-      return;
-    }
-    setProfile(p);
-    const w = getWordsForRole(p.role);
-    setWords(w);
+    if (!profile) return;
+    const w = getWordsForRole(profile.role);
     const wordMap = new Map(w.map((x) => [x.id, x]));
-    setProgress(getAllProgressForUser(p.id).map((pr) => ({ ...pr, word: wordMap.get(pr.word_id) })));
-    setSessions(getAllSessions(p.id));
-  }, [router]);
+    setProgress(getAllProgressForUser(profile.id).map((pr) => ({ ...pr, word: wordMap.get(pr.word_id) })));
+    setSessions(getAllSessions(profile.id));
+  }, [profile]);
 
-  if (!profile) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !profile) return <GateLoading />;
 
   const isChild = profile.role === 'child';
   const total = progress.length;

@@ -8,31 +8,26 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Home, Volume2 } from 'lucide-react';
-import { getActiveProfile, updateProfile } from '@/lib/storage';
+import { updateProfile } from '@/lib/storage';
 import { useTTS } from '@/hooks/useTTS';
-import type { Profile } from '@/types';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
 
 export default function SettingsPage() {
   const router = useRouter();
   const { speak, englishVoices, supported } = useTTS();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { status, profile } = useProfileGate();
   const [rate, setRate] = useState(0.9);
   const [voiceURI, setVoiceURI] = useState<string | undefined>();
   const [goal, setGoal] = useState(15);
 
   useEffect(() => {
-    const p = getActiveProfile();
-    if (!p) {
-      router.replace('/');
-      return;
-    }
-    setProfile(p);
-    setRate(p.settings.tts_rate ?? 0.9);
-    setVoiceURI(p.settings.tts_voice);
-    setGoal(p.daily_goal);
-  }, [router]);
+    if (!profile) return;
+    setRate(profile.settings.tts_rate ?? 0.9);
+    setVoiceURI(profile.settings.tts_voice);
+    setGoal(profile.daily_goal);
+  }, [profile]);
 
-  if (!profile) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !profile) return <GateLoading />;
 
   const save = () => {
     updateProfile(profile.id, {

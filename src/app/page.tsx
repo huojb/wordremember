@@ -7,39 +7,27 @@
 // 首次进入自动跳 onboarding
 // ============================================================
 
-import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Flame, BookOpen, BarChart3, RefreshCw, Sparkles, Trophy, RotateCcw } from 'lucide-react';
 import {
-  isOnboarded,
-  getActiveProfile,
-  getProfiles,
   setActiveId,
   getSessionToday,
   getStreak,
   getDueCount,
   resetAll,
 } from '@/lib/storage';
-import type { Profile } from '@/types';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
+import { goTo } from '@/lib/nav';
 
 export default function HomePage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [all, setAll] = useState<Profile[]>([]);
+  const { status, profile, allProfiles: all } = useProfileGate();
 
-  useEffect(() => {
-    if (!isOnboarded()) {
-      router.replace('/onboarding');
-      return;
-    }
-    const p = getActiveProfile();
-    setProfile(p);
-    setAll(getProfiles());
-  }, [router]);
-
-  if (!profile) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !profile) {
+    return <GateLoading text={status === 'redirecting' ? '正在跳转…' : '加载中…'} />;
+  }
 
   const session = getSessionToday(profile.id);
   const streak = getStreak(profile.id);
@@ -53,7 +41,7 @@ export default function HomePage() {
   // 切换到另一个角色
   const switchTo = (id: string) => {
     setActiveId(id);
-    setProfile(getProfiles().find((p) => p.id === id) ?? null);
+    window.location.reload();
   };
 
   return (
@@ -74,7 +62,7 @@ export default function HomePage() {
             onClick={() => {
               if (confirm('确定重置所有数据吗? (会清空所有进度)')) {
                 resetAll();
-                router.replace('/onboarding');
+                goTo('/onboarding');
               }
             }}
             className="p-2 rounded-full text-zinc-300 hover:bg-zinc-100"

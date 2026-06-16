@@ -11,9 +11,10 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Home, Star } from 'lucide-react';
-import { getActiveProfile, getAllProgressForUser, getStreak } from '@/lib/storage';
+import { getAllProgressForUser, getStreak } from '@/lib/storage';
 import { getWordsForRole } from '@/lib/words';
-import type { Profile, Word } from '@/types';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
+import type { Word } from '@/types';
 
 // 星球配置: theme -> {emoji, name}
 const PLANETS: Record<string, { emoji: string; name: string; color: string }> = {
@@ -29,29 +30,24 @@ const PLANETS: Record<string, { emoji: string; name: string; color: string }> = 
 
 export default function ChildHomePage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { status, profile } = useProfileGate({ requireRole: 'child' });
   const [words, setWords] = useState<Word[]>([]);
   const [learnedIds, setLearnedIds] = useState<Set<string>>(new Set());
   const [stars, setStars] = useState(0);
 
   useEffect(() => {
-    const p = getActiveProfile();
-    if (!p || p.role !== 'child') {
-      router.replace('/');
-      return;
-    }
-    setProfile(p);
+    if (!profile) return;
     const w = getWordsForRole('child');
     setWords(w);
-    const progress = getAllProgressForUser(p.id);
+    const progress = getAllProgressForUser(profile.id);
     const learned = new Set(
       progress.filter((pr) => pr.status !== 'new').map((pr) => pr.word_id),
     );
     setLearnedIds(learned);
     setStars(progress.reduce((s, pr) => s + pr.correct_count, 0));
-  }, [router]);
+  }, [profile]);
 
-  if (!profile) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !profile) return <GateLoading />;
 
   const streak = getStreak(profile.id);
 

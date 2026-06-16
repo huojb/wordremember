@@ -13,7 +13,6 @@ import { Check, X, Home } from 'lucide-react';
 import { WordCard } from '@/components/WordCard';
 import { LexiPopGame } from '@/components/child/LexiPopGame';
 import {
-  getActiveProfile,
   getAllProgressForUser,
   submitReview,
   bumpSession,
@@ -21,6 +20,7 @@ import {
 } from '@/lib/storage';
 import { getWordsForRole } from '@/lib/words';
 import { isDue } from '@/lib/srs';
+import { useProfileGate, GateLoading } from '@/hooks/useProfileGate';
 import type { Word, Profile, Rating } from '@/types';
 
 type Stage = 'card' | 'game' | 'done';
@@ -32,21 +32,15 @@ interface QueueItem {
 
 export default function LearnPage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { status, profile } = useProfileGate();
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [idx, setIdx] = useState(0);
   const [stage, setStage] = useState<Stage>('card');
   const [rightCount, setRightCount] = useState(0);
 
   useEffect(() => {
-    const p = getActiveProfile();
-    if (!p) {
-      router.replace('/');
-      return;
-    }
-    setProfile(p);
-    setQueue(buildQueue(p));
-  }, [router]);
+    if (profile) setQueue(buildQueue(profile));
+  }, [profile]);
 
   // 构建今日队列: 复习(到期) + 新词(达到每日目标)
   function buildQueue(p: Profile): QueueItem[] {
@@ -125,7 +119,7 @@ export default function LearnPage() {
   };
 
   // —— 渲染 ——
-  if (!profile) return <div className="min-h-screen grid place-items-center text-zinc-400">加载中…</div>;
+  if (status !== 'ready' || !profile) return <GateLoading />;
 
   if (queue.length === 0 || stage === 'done') {
     return <DoneView right={rightCount} total={queue.length} child={profile.role === 'child'} onHome={() => router.push('/')} />;
