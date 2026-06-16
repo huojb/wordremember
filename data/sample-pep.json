@@ -1,0 +1,97 @@
+[
+  {
+    "word": "apple",
+    "phonetic": "/ˈæp.əl/",
+    "simple_meaning_zh": "苹果",
+    "detailed_meaning_zh": "苹果; 一种红色或绿色的水果; 也可指苹果公司的产品",
+    "examples": [
+      { "en": "I eat an apple every day.", "zh": "我每天吃一个苹果。" },
+      { "en": "The apple is red and sweet.", "zh": "这个苹果又红又甜。" }
+    ],
+    "synonyms": ["fruit"],
+    "antonyms": [],
+    "collocations": ["eat an apple", "apple pie", "apple tree"],
+    "etymology": null,
+    "grade_or_level": "grade_3",
+    "theme": "food",
+    "difficulty": 1,
+    "image_prompt": "a cute red apple, cartoon style, for kids",
+    "image_url": null
+  },
+  {
+    "word": "mother",
+    "phonetic": "/ˈmʌð.ər/",
+    "simple_meaning_zh": "妈妈",
+    "detailed_meaning_zh": "母亲; 妈妈; 也可作动词表示'像母亲一样照顾'",
+    "examples": [
+      { "en": "My mother is a teacher.", "zh": "我妈妈是一名老师。" },
+      { "en": "I love my mother very much.", "zh": "我非常爱我的妈妈。" }
+    ],
+    "synonyms": ["mom", "mum", "mommy"],
+    "antonyms": ["father"],
+    "collocations": ["mother tongue", "mother's day", "step mother"],
+    "etymology": "源自古英语 mōdor, 与拉丁语 mater 同源",
+    "grade_or_level": "grade_2",
+    "theme": "family",
+    "difficulty": 1,
+    "image_prompt": "a warm smiling mother hugging child, cartoon",
+    "image_url": null
+  },
+  {
+    "word": "happy",
+    "phonetic": "/ˈhæp.i/",
+    "simple_meaning_zh": "开心的",
+    "detailed_meaning_zh": "高兴的; 幸福的; 满意的 (形容词)",
+    "examples": [
+      { "en": "She looks very happy today.", "zh": "她今天看起来很开心。" },
+      { "en": "I'm happy to see you.", "zh": "见到你我很高兴。" }
+    ],
+    "synonyms": ["glad", "joyful", "cheerful"],
+    "antonyms": ["sad", "unhappy"],
+    "collocations": ["happy birthday", "happy to do", "feel happy"],
+    "etymology": "源自古 Norse 语 happ, 意为'好运'",
+    "grade_or_level": "grade_4",
+    "theme": "emotion",
+    "difficulty": 2,
+    "image_prompt": "a smiling sun face, very happy, cartoon for kids",
+    "image_url": null
+  },
+  {
+    "word": "cat",
+    "phonetic": "/kæt/",
+    "simple_meaning_zh": "猫",
+    "detailed_meaning_zh": "猫; 猫科动物",
+    "examples": [
+      { "en": "The cat is sleeping.", "zh": "猫在睡觉。" },
+      { "en": "I have a white cat.", "zh": "我有一只白色的猫。" }
+    ],
+    "synonyms": ["kitten"],
+    "antonyms": ["dog"],
+    "collocations": ["pet cat", "wild cat", "let the cat out"],
+    "etymology": null,
+    "grade_or_level": "grade_1",
+    "theme": "animal",
+    "difficulty": 1,
+    "image_prompt": "a cute orange kitten, cartoon",
+    "image_url": null
+  },
+  {
+    "word": "blue",
+    "phonetic": "/bluː/",
+    "simple_meaning_zh": "蓝色的",
+    "detailed_meaning_zh": "蓝色的 (颜色); 也可指'忧郁的'",
+    "examples": [
+      { "en": "The sky is blue.", "zh": "天空是蓝色的。" },
+      { "en": "She has blue eyes.", "zh": "她有一双蓝色的眼睛。" }
+    ],
+    "synonyms": ["azure", "navy"],
+    "antonyms": ["red"],
+    "collocations": ["blue sky", "blue eyes", "feeling blue"],
+    "etymology": null,
+    "grade_or_level": "grade_2",
+    "theme": "color",
+    "difficulty": 1,
+    "image_prompt": "a clear blue sky with white clouds",
+    "image_url": null
+  }
+]

@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* iOS 安全区 */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+body {
+  background: #fafafa;
+  color: #18181b;
+  font-family: var(--font-sans);
+  /* 防止横向滚动 */
+  overflow-x: hidden;
+}
+
+/* 孩子模式背景 */
+body.theme-child {
+  background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%);
+  background-attachment: fixed;
+}
+
+/* 大字号可点击 */
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}

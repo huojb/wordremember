@@ -1,0 +1,59 @@
+[
+  {
+    "word": "abandon",
+    "phonetic": "/əˈbæn.dən/",
+    "simple_meaning_zh": "放弃",
+    "detailed_meaning_zh": "vt. 放弃; 抛弃; 遗弃; 纵情\n[搭配] abandon oneself to 沉溺于; with abandon 放纵地",
+    "examples": [
+      { "en": "They had to abandon the car in the snow.", "zh": "他们不得不把车丢在雪地里。" },
+      { "en": "Never abandon your dreams.", "zh": "永远不要放弃你的梦想。" }
+    ],
+    "synonyms": ["give up", "desert", "forsake"],
+    "antonyms": ["keep", "maintain", "retain"],
+    "collocations": ["abandon hope", "abandon ship", "abandon the plan"],
+    "etymology": "源自古法语 abandoner, a- + bandon (控制权), 即'交出控制权'",
+    "grade_or_level": "cet4",
+    "theme": "emotion",
+    "difficulty": 3,
+    "image_prompt": null,
+    "image_url": null
+  },
+  {
+    "word": "absolute",
+    "phonetic": "/ˈæb.sə.luːt/",
+    "simple_meaning_zh": "绝对的",
+    "detailed_meaning_zh": "adj. 绝对的; 完全的; 专制的\n[派生] absolutely adv. 完全地; 绝对地",
+    "examples": [
+      { "en": "I have absolute confidence in him.", "zh": "我对他有绝对的信心。" },
+      { "en": "There is no absolute standard for beauty.", "zh": "美没有绝对的标准。" }
+    ],
+    "synonyms": ["complete", "total", "utter"],
+    "antonyms": ["relative", "partial"],
+    "collocations": ["absolute silence", "absolute majority", "absolute truth"],
+    "etymology": "源自拉丁语 absolutus, ab- + solvere (松开), 即'不受约束'",
+    "grade_or_level": "cet4",
+    "theme": null,
+    "difficulty": 3,
+    "image_prompt": null,
+    "image_url": null
+  },
+  {
+    "word": "academic",
+    "phonetic": "/ˌæk.əˈdem.ɪk/",
+    "simple_meaning_zh": "学术的",
+    "detailed_meaning_zh": "adj. 学术的; 学院的; n. 学者\n[派生] academy n. 学院; academy award 学院奖",
+    "examples": [
+      { "en": "She has a strong academic background.", "zh": "她有很强的学术背景。" },
+      { "en": "The academic year starts in September.", "zh": "学年从九月开始。" }
+    ],
+    "synonyms": ["scholarly", "educational"],
+    "antonyms": ["practical", "vocational"],
+    "collocations": ["academic year", "academic research", "academic performance"],
+    "etymology": "源自希腊语 Akademeia, 柏拉图讲学的园林",
+    "grade_or_level": "cet4",
+    "theme": "school",
+    "difficulty": 3,
+    "image_prompt": null,
+    "image_url": null
+  }
+]

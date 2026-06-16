@@ -1,0 +1,11 @@
+node_modules/
+.venv-icons/
+.next/
+out/
+.venv-icons/
+build/
+.env*.local
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
